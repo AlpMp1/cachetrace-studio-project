@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CacheTrace Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;color:#f7fbff;background:radial-gradient(circle at 8% -8%,rgba(103,232,249,.18),transparent 28rem),radial-gradient(circle at 92% 0,rgba(134,239,172,.13),transparent 24rem),linear-gradient(180deg,#071018,#091524 50%,#060b12)}a{text-decoration:none;color:inherit}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}.top{position:sticky;top:0;background:rgba(7,16,24,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.1);z-index:10}.nav{height:74px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:13px;align-items:center;font-weight:900}.logo{width:43px;height:43px;border-radius:16px;background:linear-gradient(135deg,#67e8f9,#8ab4ff,#86efac);box-shadow:0 18px 48px rgba(103,232,249,.24)}.brand small{display:block;color:#91a4ba;font-size:12px}.links{display:flex;gap:22px;color:#c7d4e2;font-size:14px}.hero{padding:92px 0 58px}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.tag{display:inline-flex;gap:9px;align-items:center;padding:8px 12px;border-radius:999px;background:rgba(103,232,249,.1);border:1px solid rgba(103,232,249,.22);font-size:13px;font-weight:900}.pulse{width:8px;height:8px;border-radius:999px;background:#86efac;box-shadow:0 0 0 8px rgba(134,239,172,.12)}h1{font-size:clamp(46px,7vw,84px);line-height:.9;letter-spacing:-.075em;margin:18px 0 20px}.grad{background:linear-gradient(90deg,#fff,#a5f3fc 34%,#bbf7d0 92%);-webkit-background-clip:text;color:transparent}.lead{font-size:18px;line-height:1.85;color:#c3d0de}.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{padding:13px 18px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13);font-weight:850}.primary{background:linear-gradient(135deg,#67e8f9,#8ab4ff);color:#06101f;border:0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}.metric,.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.045));border:1px solid rgba(255,255,255,.1);border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.36)}.metric{padding:18px}.metric strong{display:block;font-size:30px}.metric span{font-size:13px;color:#a9b8cb}.console{overflow:hidden}.console-head{display:flex;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.1)}.dots{display:flex;gap:8px}.dot{width:10px;height:10px;border-radius:999px}.dot:nth-child(1){background:#ff7b7b}.dot:nth-child(2){background:#ffd166}.dot:nth-child(3){background:#86efac}.console-body,.panel,.feature,.road{padding:22px}.badge{display:inline-block;padding:7px 10px;border-radius:999px;background:rgba(252,211,77,.11);border:1px solid rgba(252,211,77,.2);font-size:12px;font-weight:900;color:#ffeaa7}.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#07101a;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px;color:#dce9fb;font-size:12.5px;line-height:1.72;white-space:pre-wrap;overflow:auto}.section{padding:46px 0}.section h2{font-size:44px;letter-spacing:-.055em;margin:0 0 10px}.section p{color:#b9c8d8;line-height:1.82}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.info,.step,.row,.note{padding:14px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}.info span{color:#9fafc2;font-size:13px}.timeline{display:grid;gap:12px}.step small{color:#67e8f9;font-weight:900;letter-spacing:.08em}.plus{color:#86efac}.minus{color:#fda4af}.table{display:grid;gap:10px;margin-top:18px}.row{display:grid;grid-template-columns:1.05fr .6fr .9fr;gap:10px;color:#d8e5f7;font-size:14px}.pill{display:inline-block;padding:5px 9px;border-radius:999px;background:rgba(103,232,249,.12);font-size:12px;font-weight:850}.roadmap{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}.road small{color:#67e8f9;font-weight:900}.footer{padding:62px 0;text-align:center;color:#8fa0b7}@media(max-width:900px){.grid,.cards,.workspace,.roadmap,.metrics,.info-grid{grid-template-columns:1fr}.links{display:none}.row{grid-template-columns:1fr}h1{font-size:52px}.section h2{font-size:34px}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="wrap nav"><div class="brand"><span class="logo"></span><span>CacheTrace Studio<small>AI Cache Consistency & Invalidation Workspace</small></span></div><div class="links"><a href="#cap">Capabilities</a><a href="#work">Workspace</a><a href="#patch">Patch</a><a href="#road">Roadmap</a></div></nav></header>
+<main>
+<section class="hero wrap"><div class="grid"><div><div class="tag"><span class="pulse"></span>AI agents for Redis, CDN, browser cache and query-cache bugs</div><h1>Debug stale data before <span class="grad">users see it</span>.</h1><p class="lead">CacheTrace Studio 是一个面向 Web 应用和后端服务的 AI 缓存一致性诊断与修复工作台。它会读取源码、API 调用链、Redis key 规则、CDN 缓存配置、React Query/SWR 使用点、日志和测试结果，自动定位 stale data、缓存穿透、错误失效和多层缓存不一致问题，并生成修复 patch、回归测试和发布报告。</p><div class="btns"><a class="btn primary" href="#work">Open Cache Workspace</a><a class="btn" href="#patch">View Invalidation Patch</a></div><div class="metrics"><div class="metric"><strong>312</strong><span>缓存 key 与调用点已追踪</span></div><div class="metric"><strong>14</strong><span>高风险失效路径</span></div><div class="metric"><strong>7 agents</strong><span>追踪、修复、测试、审查协作</span></div></div></div><div class="card console"><div class="console-head"><div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><span style="color:#93a5ba;font-family:monospace">cache_run_4082</span></div><div class="console-body"><span class="badge">STALE CACHE PATH DETECTED</span><h3>Order summary stays stale after coupon removal across Redis and client query cache</h3><div class="code">Loaded context:
+- 62 API handlers
+- 38 React Query hooks
+- 21 Redis key builders
+- 7 CDN cache rules
+- 16 integration test logs
+- 9 historical cache bug fixes
+
+Trace Agent result:
+DELETE /cart/coupon -> cart service invalidates cart:{id}
+but order-summary:{id} remains cached for 600s
+client query ['orderSummary', cartId] is not invalidated after mutation
+
+Suggested remediation:
+canonical cache dependency map + server invalidation fanout + client mutation guard</div></div></div></div></section>
+
+<section class="section wrap" id="cap"><h2>Designed for multi-layer cache consistency.</h2><p>CacheTrace 不只是查找缓存 key，而是把服务端缓存、客户端 query cache、CDN 规则、业务事件和测试日志串成依赖图，帮助团队定位真正会造成用户可见错误的数据不一致。</p><div class="cards"><article class="card feature"><h3>Cache Dependency Graph</h3><p>追踪 API、Redis key、CDN 路由、query hook 和业务事件之间的依赖关系。</p></article><article class="card feature"><h3>Invalidation Planning</h3><p>识别失效 fanout 缺口、错误 TTL、重复 key 和跨层缓存不一致。</p></article><article class="card feature"><h3>Staleness Tests</h3><p>生成 mutation 后读取、并发更新、TTL 过期和跨 tab 状态同步测试。</p></article><article class="card feature"><h3>Release Report</h3><p>输出风险路径、修复摘要、验证矩阵和缓存发布回滚建议。</p></article></div></section>
+
+<section class="section wrap" id="work"><h2>Cache workspace demo.</h2><p>下面展示一次优惠券移除后订单摘要仍显示旧折扣的缓存一致性诊断。Agent 会先追踪 key 和调用链，再生成失效策略、代码 patch 与回归测试。</p><div class="workspace"><section class="card panel"><h3>Consistency Snapshot</h3><div class="info-grid"><div class="info"><strong>Service</strong><span>checkout-api + web-client</span></div><div class="info"><strong>Cache Layers</strong><span>Redis / CDN / React Query</span></div><div class="info"><strong>Keys Traced</strong><span>312 references / 21 builders</span></div><div class="info"><strong>Primary Bug</strong><span>order summary stale after coupon mutation</span></div></div><div class="code" style="margin-top:16px">Dependency Map:
+cart:{cartId}
+├─ cart.items
+├─ cart.coupon
+└─ order-summary:{cartId}
+   ├─ subtotal
+   ├─ discount
+   ├─ tax
+   └─ total
+
+Mutation:
+removeCoupon(cartId)
+└─ invalidates cart:{cartId}
+   but misses order-summary:{cartId}
+   and client query ['orderSummary', cartId]</div><div class="note" style="margin-top:14px">目标是修复真实一致性缺口，而不是简单把所有缓存都清掉。</div></section><section class="card panel"><h3>Agent Timeline</h3><div class="timeline"><div class="step"><small>KEY MAP AGENT</small><h4>Trace cache key builders</h4><p>读取 Redis key 生成器、API handler、CDN 规则和客户端 query hook。</p></div><div class="step"><small>DEPENDENCY AGENT</small><h4>Build invalidation graph</h4><p>把业务事件与依赖缓存 key 映射，识别 fanout 缺口。</p></div><div class="step"><small>PATCH AGENT</small><h4>Generate invalidation patch</h4><p>生成服务端失效、客户端 query invalidation 和类型化依赖表。</p></div><div class="step"><small>TEST AGENT</small><h4>Validate staleness scenarios</h4><p>补充 mutation 后读取、并发更新和 TTL 过期回归测试。</p></div></div></section></div></section>
+
+<section class="section wrap" id="patch"><h2>Generated cache consistency patch.</h2><p>输出结果包含依赖图、失效 fanout、客户端同步、集成测试和 PR 审查说明。</p><div class="workspace"><section class="card panel"><h3>Invalidation Patch</h3><div class="code"><span class="minus">- await redis.del(cacheKey.cart(cartId))</span>
+
+<span class="plus">+ await invalidateCacheGroup('cart:couponRemoved', { cartId })</span>
+
+<span class="plus">+ export const cacheDependencies = {</span>
+<span class="plus">+   'cart:couponRemoved': ({ cartId }) => [</span>
+<span class="plus">+     cacheKey.cart(cartId),</span>
+<span class="plus">+     cacheKey.orderSummary(cartId),</span>
+<span class="plus">+     cacheKey.checkoutTotals(cartId),</span>
+<span class="plus">+   ]</span>
+<span class="plus">+ }</span>
+
+<span class="plus">+ queryClient.invalidateQueries(['cart', cartId])</span>
+<span class="plus">+ queryClient.invalidateQueries(['orderSummary', cartId])</span></div></section><section class="card panel"><h3>Validation Matrix</h3><div class="table"><div class="row"><span>Redis invalidation</span><span><span class="pill">PASS</span></span><span>3 dependent keys cleared</span></div><div class="row"><span>Client query cache</span><span><span class="pill">PASS</span></span><span>cart and summary refreshed</span></div><div class="row"><span>Integration test</span><span><span class="pill">PASS</span></span><span>coupon stale case reproduced</span></div><div class="row"><span>Blast radius</span><span><span class="pill">LOW</span></span><span>no broad cache flush</span></div></div></section></div></section>
+
+<section class="section wrap" id="road"><h2>Evaluation roadmap.</h2><p>后续计划使用多个开源 Web 和后端项目验证缓存依赖建模、失效策略修复、并发一致性测试和 PR 报告生成能力。</p><div class="roadmap"><article class="card road"><small>Phase 01</small><h3>Cache Dependency Benchmark</h3><p>覆盖 Redis、CDN、browser cache、React Query、SWR 和服务端内存缓存。</p></article><article class="card road"><small>Phase 02</small><h3>Staleness Scenario Tests</h3><p>生成 mutation、并发写入、TTL 过期、跨 tab 和 offline 恢复测试。</p></article><article class="card road"><small>Phase 03</small><h3>Cache Release Reports</h3><p>输出失效图、风险路径、修复摘要、验证矩阵和回滚建议。</p></article></div></section>
+</main><footer class="footer wrap">CacheTrace Studio · AI Cache Consistency & Invalidation Workspace</footer>
+</body></html>
